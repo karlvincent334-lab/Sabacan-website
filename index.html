@@ -197,6 +197,243 @@
         </div>
       </section>
 
- </body>
-</html>
+       <!-- ========== BOOK A SESSION (step-by-step booking request) ========== -->
+      <section class="booking" id="book">
 
+        <h2>Book a Session</h2>
+        <p class="section-note">
+          Reserve your slot ahead of time. Walk-ins are still accepted for open slots.
+        </p>
+
+        <div class="booking-layout">
+
+          <!-- Left: how booking works (from the proposal's booking workflow) -->
+          <div class="booking-info">
+            <h3>How booking works</h3>
+            <ol>
+              <li>Choose your photography service.</li>
+              <li>Pick your date, time and number of people.</li>
+              <li>Enter your contact details and send the request.</li>
+              <li>You get an on-screen confirmation right away.</li>
+              <li>The studio checks availability and contacts you to confirm the schedule, package details and payment instructions.</li>
+            </ol>
+          </div>
+
+          <!-- Right: the form + the confirmation message -->
+          <div class="booking-box">
+
+            <form id="bookingForm" action="#" method="post" onsubmit="showConfirmation(event)">
+
+              <!-- STEP 1 -->
+              <fieldset>
+                <legend>Step 1: Choose your service</legend>
+
+                <div class="form-group">
+                  <label for="service">Photography Service</label>
+                  <select id="service" name="service" required>
+                    <option value="">-- Select a Service --</option>
+                    <option value="Portrait">Portrait</option>
+                    <option value="Couple">Couple</option>
+                    <option value="Family">Family</option>
+                    <option value="Graduation">Graduation</option>
+                    <option value="Milestone">Milestone</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="group-label">Session Type</label>
+
+                  <label class="inline-label">
+                    <input type="radio" name="sessiontype" value="In the studio" required />
+                    In the studio
+                  </label>
+
+                  <label class="inline-label">
+                    <input type="radio" name="sessiontype" value="On location" />
+                    On location
+                  </label>
+                </div>
+              </fieldset>
+
+              <!-- STEP 2 -->
+              <fieldset>
+                <legend>Step 2: Pick date, time and group size</legend>
+
+                <div class="form-group">
+                  <label for="date">Preferred Date</label>
+                  <input type="date" id="date" name="date" required />
+                </div>
+
+                <div class="form-group">
+                  <label class="group-label">Preferred Time</label>
+
+                  <div class="slots">
+                    <div class="slot">
+                      <input type="radio" id="t1" name="time" value="9:00 AM" required />
+                      <label for="t1">9:00 AM</label>
+                    </div>
+                    <div class="slot">
+                      <input type="radio" id="t2" name="time" value="10:00 AM" />
+                      <label for="t2">10:00 AM</label>
+                    </div>
+                    <div class="slot">
+                      <input type="radio" id="t3" name="time" value="11:00 AM" />
+                      <label for="t3">11:00 AM</label>
+                    </div>
+                    <div class="slot">
+                      <input type="radio" id="t4" name="time" value="1:00 PM" />
+                      <label for="t4">1:00 PM</label>
+                    </div>
+                    <div class="slot">
+                      <input type="radio" id="t5" name="time" value="2:00 PM" />
+                      <label for="t5">2:00 PM</label>
+                    </div>
+                    <div class="slot">
+                      <input type="radio" id="t6" name="time" value="3:00 PM" />
+                      <label for="t6">3:00 PM</label>
+                    </div>
+                    <div class="slot">
+                      <input type="radio" id="t7" name="time" value="4:00 PM" />
+                      <label for="t7">4:00 PM</label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="pax">Number of People (Pax)</label>
+                  <input type="number" id="pax" name="pax" min="1" max="20" value="1" required />
+                  <small>How many people will be in the shoot?</small>
+                </div>
+              </fieldset>
+
+              <!-- STEP 3 -->
+              <fieldset>
+                <legend>Step 3: Your details</legend>
+
+                <div class="form-group">
+                  <label for="fullname">Full Name</label>
+                  <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="email">Email Address</label>
+                  <input type="email" id="email" name="email" placeholder="example@email.com" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="phone">Phone Number</label>
+                  <input type="text" id="phone" name="phone" placeholder="0900 000 0000" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="notes">Additional Notes</label>
+                  <textarea id="notes" name="notes" rows="4" placeholder="Outfit ideas, special requests, occasion..."></textarea>
+                </div>
+              </fieldset>
+
+              <div class="form-buttons">
+                <input type="submit" value="Send Booking Request" class="btn btn-submit" />
+                <input type="reset" value="Clear Form" class="btn btn-reset" />
+              </div>
+
+            </form>
+              <!-- On-screen confirmation (hidden until the form is sent) -->
+            <div id="confirmation" class="confirmation">
+              <h3>Request received!</h3>
+              <p>
+                Thank you, <strong><span id="c-name"></span></strong>. Here is a summary of your request:
+              </p>
+
+              <ul>
+                <li>Service: <strong><span id="c-service"></span></strong></li>
+                <li>Session type: <strong><span id="c-type"></span></strong></li>
+                <li>Date: <strong><span id="c-date"></span></strong></li>
+                <li>Time: <strong><span id="c-time"></span></strong></li>
+                <li>Number of people: <strong><span id="c-pax"></span></strong></li>
+                <li>Contact: <strong><span id="c-email"></span></strong></li>
+              </ul>
+
+              <p>
+                <strong>What happens next:</strong> the studio will review availability and
+                contact you to confirm your schedule, package details and payment instructions.
+                This is not a confirmed booking until the studio replies.
+              </p>
+
+              <button type="button" class="btn" onclick="bookAnother()">Book Another Session</button>
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ========== CALL-TO-ACTION BAND ========== -->
+      <section class="cta-band">
+        <h2>Ready to create your story?</h2>
+        <p>Choose your date and we will take care of the rest.</p>
+        <a href="#book" class="btn btn-light">Book a Session</a>
+      </section>
+
+    </main>
+
+
+    <!-- ========== FOOTER ========== -->
+    <footer id="contact">
+
+      <h2>Contact i.Studio Valencia</h2>
+      <p>Message us on Facebook: <a href="#">I.Studio Valencia</a></p>
+      <p>Location: Roxas Street, near McDonald's fronting PSBank, Valencia</p>
+      <p>Email: hello@istudiovalencia.example</p>
+
+      <p class="copyright">&copy; 2026 i.Studio Valencia. Website developed by [Your Name].</p>
+
+    </footer>
+
+    <!-- Simple script: show the on-screen confirmation -->
+    <script>
+      // Stop dates in the past from being picked
+      var today = new Date();
+      var month = String(today.getMonth() + 1);
+      var day = String(today.getDate());
+      if (month.length < 2) { month = "0" + month; }
+      if (day.length < 2) { day = "0" + day; }
+      document.getElementById("date").min = today.getFullYear() + "-" + month + "-" + day;
+
+      // Runs when the booking form is sent
+      function showConfirmation(event) {
+        event.preventDefault();   // stay on the page
+
+        var form = document.getElementById("bookingForm");
+
+        // Make the date easy to read
+        var niceDate = new Date(form.elements["date"].value + "T00:00:00").toLocaleDateString("en-US", {
+          weekday: "long", year: "numeric", month: "long", day: "numeric"
+        });
+
+        // Put the answers into the confirmation box
+        document.getElementById("c-name").textContent = form.elements["fullname"].value;
+        document.getElementById("c-service").textContent = form.elements["service"].value;
+        document.getElementById("c-type").textContent = form.elements["sessiontype"].value;
+        document.getElementById("c-date").textContent = niceDate;
+        document.getElementById("c-time").textContent = form.elements["time"].value;
+        document.getElementById("c-pax").textContent = form.elements["pax"].value;
+        document.getElementById("c-email").textContent = form.elements["email"].value;
+
+        // Hide the form, show the confirmation
+        form.style.display = "none";
+        document.getElementById("confirmation").style.display = "block";
+        document.getElementById("book").scrollIntoView();
+      }
+
+      // "Book Another Session" button
+      function bookAnother() {
+        var form = document.getElementById("bookingForm");
+        form.reset();
+        form.style.display = "block";
+        document.getElementById("confirmation").style.display = "none";
+      }
+    </script>
+
+  </body>
+</html>
